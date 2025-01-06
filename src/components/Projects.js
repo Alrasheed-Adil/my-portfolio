@@ -15,7 +15,7 @@ const projects = [
     description:
       "An AI-powered tool that generates and sends bulk emails to customers, optimizing marketing with smart automation and analytics.",
     image: project1,
-    demoLink: "https://your-demo-link.com",
+    demoLink: "https://rapid-reach-7w39bkht8-alrasheeds-projects.vercel.app/",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const projects = [
     description:
       "Built custom n8n nodes and workflows to automate complex business tasks by integrating APIs, databases, and third-party services.",
     image: project3,
-    demoLink: "https://your-demo-link.com",
+    demoLink: "https://n8n.io",
   },
 ];
 
