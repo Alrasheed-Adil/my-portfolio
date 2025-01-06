@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Unicons&display=swap');
+
+body {
+  font-family: 'Unicons', sans-serif;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
