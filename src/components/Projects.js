@@ -46,7 +46,7 @@ const Projects = () => {
         isDarkMode ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-900"
       }`}
     >
-      <div className="container mx-auto px-6 md:px-16">
+      <div className="container mx-auto px-6 lg:px-16">
         {/* 🔥 Section Heading */}
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
@@ -63,7 +63,7 @@ const Projects = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {projects.map((project, index) => (
             <motion.div
@@ -79,7 +79,7 @@ const Projects = () => {
               {/* 🎨 Project Image */}
               <div className="relative group">
                 <motion.img
-                  whileHover={{ scale: 1.1 }}
+                  whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.4 }}
                   src={project.image}
                   alt={project.title}
@@ -93,7 +93,7 @@ const Projects = () => {
               {/* 📌 Project Info */}
               <div className="p-6 flex flex-col items-center text-center">
                 <h3 className="text-2xl font-semibold">{project.title}</h3>
-                <p className="mt-2 h-16 flex items-center">{project.description}</p>
+                <p className="mt-2 text-sm sm:text-base">{project.description}</p>
 
                 {/* 🚀 Button */}
                 <motion.div

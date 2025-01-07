@@ -7,8 +7,10 @@ import heroImage from "../assets/heroImage.png"; // Make sure this file exists
 const Home = () => {
   return (
     <section className="dark:bg-white-900 dark:text-white transition-all duration-300">
-      <div className="container mx-auto px-6 md:px-16 flex flex-col-reverse md:flex-row items-center min-h-screen">
-        
+      
+      <div 
+      className="container mx-auto px-6 md:px-16 flex flex-col-reverse md:flex-row items-center min-h-screen">
+
         {/* 🔥 Left Content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -34,7 +36,7 @@ const Home = () => {
             Hey folks, I'm{" "}
             <span className="text-blue-500" style={{ color: "#7D7DFB" }}>
               <Typewriter
-                words={["Alrasheed", "Full Stack Developer", "MERN Stack Developer"]}
+                words={["Alrasheed", "Full Stack", "MERN Stack","Developer"]}
                 loop={true}
                 cursor
                 cursorStyle="|"
@@ -71,13 +73,22 @@ const Home = () => {
         </motion.div>
 
         {/* 🎨 Right Side - Developer Illustration */}
+        
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
           className="md:w-1/2 flex justify-center"
         >
-          <img src={heroImage} alt="Developer" className="w-4/5 md:w-full" />
+                
+          {/* <img src={heroImage} alt="Developer" className="w-4/5 md:w-full" /> */}
+                    <img 
+            src={heroImage} 
+            alt="Developer" 
+            className="w-4/5 md:w-4/5 lg:w-2/3 xl:w-4/5" 
+          />
+        
+        
         </motion.div>
       
       </div>

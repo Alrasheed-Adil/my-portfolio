@@ -204,7 +204,7 @@ const Contact = () => {
             <motion.a
               whileHover={{ scale: 1.2 }}
               transition={{ duration: 0.3 }}
-              href="https://www.linkedin.com/in/alrasheed-adil"
+              href="https://www.linkedin.com/in/alrasheed-adil-b29810254?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-500 hover:text-blue-600 text-3xl"
