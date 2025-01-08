@@ -85,7 +85,7 @@ const Home = () => {
                     <img 
             src={heroImage} 
             alt="Developer" 
-            className="w-4/5 md:w-4/5 lg:w-2/3 xl:w-4/5" 
+            className="w-4/5 md:w-5/6 lg:w-5/6 xl:w-5/6" 
           />
         
         
