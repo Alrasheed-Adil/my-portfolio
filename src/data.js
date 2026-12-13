@@ -7,7 +7,7 @@ export const profile = {
     "I'm a full stack developer in Riyadh. For seven years I've built web and mobile products, and lately the systems behind service businesses: appointment and booking management, wallets, cashback, card payments and refunds, on Next.js, NestJS and React Native, running on AWS and Alibaba Cloud.",
   availability: "Open to full-stack, payments and cloud roles, in Riyadh or remote.",
   email: "elrasheed.dev@gmail.com",
-  linkedin: "https://www.linkedin.com/in/alrasheed-adil-b29810254/",
+  linkedin: "https://www.linkedin.com/in/elrasheed-adil-b29810254/",
   github: "https://github.com/Alrasheed-Adil",
   certification: "AWS Certified Solutions Architect – Associate",
   certVerifyUrl: "https://aws.amazon.com/verification",
