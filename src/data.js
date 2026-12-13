@@ -1,10 +1,10 @@
 // All the site's content lives here, so updating the portfolio means editing one file.
 
 export const profile = {
-  name: "Alrasheed Adil",
+  name: "Elrasheed Adil",
   headline: "I build software where the money adds up.",
   pitch:
-    "I'm a full stack developer in Riyadh. Since 2021 I've built web and mobile products, and lately the systems behind service businesses: appointment and booking management, wallets, cashback, card payments and refunds, on Next.js, NestJS and React Native, running on AWS and Alibaba Cloud.",
+    "I'm a full stack software engineer in Riyadh. Since 2021 I've built web and mobile products, and lately the systems behind service businesses: booking and appointment management, digital wallets, cashback, payment gateway integration and refunds. I work end to end, from REST APIs and backend services in NestJS to Next.js and React Native front ends, shipped as containerised, cloud-native services on AWS and Alibaba Cloud.",
   availability: "Open to full-stack, payments and cloud roles, in Riyadh or remote.",
   email: "elrasheed.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/elrasheed-adil-b29810254/",
@@ -43,15 +43,15 @@ export const about = {
     },
     {
       title: "Payments and wallets",
-      text: "Ledgers, idempotent checkouts, signed webhooks and refunds where the numbers have to be right every time.",
+      text: "Fintech-grade money flows: double-entry ledgers, idempotent APIs, signed webhooks, payment gateway integration and refunds where the numbers have to be right every time.",
     },
     {
       title: "Web and mobile",
-      text: "From the database schema and API to the Next.js front end, the React Native app and the store review.",
+      text: "End-to-end product delivery: database schema and RESTful API design, the Next.js front end, the React Native app and the App Store release.",
     },
     {
       title: "Cloud and reliability",
-      text: "AWS and Alibaba Cloud, Docker, Terraform and GitHub Actions, with Prometheus and Grafana watching it all.",
+      text: "Cloud-native, containerised services on AWS and Alibaba Cloud, infrastructure as code with Terraform, CI/CD with GitHub Actions, and observability with Prometheus and Grafana at 99.9% uptime.",
     },
   ],
 };
@@ -147,7 +147,7 @@ export const experience = [
       "Integrated payment gateways and built refund flows that keep wallet balances and transaction records accurate",
       "Released the Customer app on the App Store and Google Play, and contributed to the field team app used daily by on-site staff",
       "Migrated the full infrastructure from DigitalOcean to Alibaba Cloud (ECS, ALB, OSS, ApsaraDB), now at 99.9% uptime",
-      "Containerised services with Docker, automated CI/CD with GitHub Actions, and monitor them with Prometheus and Grafana",
+      "Run containerised, cloud-native services with Docker and CI/CD pipelines in GitHub Actions, with Prometheus and Grafana for monitoring and alerting",
     ],
   },
   {
@@ -177,8 +177,12 @@ export const education = { degree: "B.Sc. in Computer Science", school: "Univers
 
 // Logos and brand colours for each name are mapped in components/Skills.js.
 export const skillGroups = [
+  {
+    name: "Architecture",
+    items: ["Microservices", "Event-driven architecture", "Serverless", "REST APIs", "System design", "Infrastructure as code", "CI/CD", "Observability", "High availability"],
+  },
   { name: "Front end", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
-  { name: "Back end", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs", "Socket.IO"] },
+  { name: "Back end", items: ["Node.js", "NestJS", "Express", "Prisma", "Socket.IO", "Docker"] },
   { name: "Product", items: ["Booking and scheduling", "Payment gateways", "Wallets and loyalty", "Refunds"] },
   { name: "Mobile", items: ["React Native", "Expo", "Flutter", "App Store", "Google Play"] },
   { name: "Data", items: ["PostgreSQL", "MongoDB", "Firebase", "Amazon Aurora", "DynamoDB"] },

@@ -2,7 +2,7 @@
 
 **Live site:** https://my-portfolio-3zzl.vercel.app
 
-The personal site of Alrasheed Adil, Full Stack Developer and AWS Certified Solutions Architect – Associate.
+The personal site of Elrasheed Adil, Full Stack Developer and AWS Certified Solutions Architect – Associate.
 It has an introduction, what I bring, selected projects (led by [Loyalty Wallet Platform](https://github.com/Alrasheed-Adil/loyalty-wallet-platform)), skills, experience and a contact form, with light and dark modes.
 
 ## Tech stack
