@@ -151,11 +151,14 @@ export const experience = [
 
 export const education = { degree: "B.Sc. in Computer Science", school: "University of Khartoum" };
 
+// Logos and brand colours for each name are mapped in components/Skills.js.
+export const coreStack = ["TypeScript", "React", "Next.js", "Node.js", "NestJS", "React Native", "PostgreSQL", "MongoDB", "AWS", "Docker", "Terraform", "GitHub Actions"];
+
 export const skillGroups = [
-  { name: "Front end", items: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
-  { name: "Back end", items: ["Node.js", "NestJS", "Express", "REST APIs", "Payment gateways"] },
-  { name: "Mobile", items: ["React Native (Expo)", "Flutter", "App Store and Google Play releases"] },
-  { name: "Data", items: ["PostgreSQL", "MongoDB", "Firebase", "Amazon Aurora", "ApsaraDB"] },
-  { name: "Cloud", items: ["AWS (EC2, S3, Lambda, Step Functions, ALB)", "Alibaba Cloud (ECS, ALB, OSS)", "Terraform"] },
+  { name: "Front end", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
+  { name: "Back end", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs", "Payment gateways", "Socket.IO"] },
+  { name: "Mobile", items: ["React Native", "Expo", "Flutter", "App Store", "Google Play"] },
+  { name: "Data", items: ["PostgreSQL", "MongoDB", "Firebase", "Amazon Aurora", "DynamoDB"] },
+  { name: "Cloud", items: ["AWS", "Lambda", "S3", "EC2", "Alibaba Cloud", "Terraform"] },
   { name: "DevOps", items: ["Docker", "Nginx", "GitHub Actions", "Prometheus", "Grafana"] },
 ];
