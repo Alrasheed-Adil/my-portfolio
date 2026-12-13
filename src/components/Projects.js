@@ -16,6 +16,7 @@ const ProjectRows = ({ title, items }) => (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
               <Tags items={p.stack} />
               <div className="flex gap-5">
+                {p.note && <span className="text-sm text-muted">{p.note}</span>}
                 {p.links.map((l) => (
                   <ExternalLink key={l.href} href={l.href}>
                     {l.label}

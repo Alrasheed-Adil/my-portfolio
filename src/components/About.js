@@ -18,7 +18,7 @@ const About = () => (
       </div>
     </div>
 
-    <dl className="mt-14 grid gap-8 border-t border-rule pt-10 md:grid-cols-3">
+    <dl className="mt-14 grid gap-8 border-t border-rule pt-10 sm:grid-cols-2">
       {about.strengths.map((s) => (
         <div key={s.title}>
           <dt className="text-lg font-bold">{s.title}</dt>

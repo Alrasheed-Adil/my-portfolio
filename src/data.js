@@ -4,7 +4,7 @@ export const profile = {
   name: "Alrasheed Adil",
   headline: "I build software where the money adds up.",
   pitch:
-    "I'm a full stack developer in Riyadh. For seven years I've built web and mobile products, and lately the parts that move money: wallets, cashback, card payments and refunds, on Next.js, NestJS and React Native, running on AWS and Alibaba Cloud.",
+    "I'm a full stack developer in Riyadh. For seven years I've built web and mobile products, and lately the systems behind service businesses: appointment and booking management, wallets, cashback, card payments and refunds, on Next.js, NestJS and React Native, running on AWS and Alibaba Cloud.",
   availability: "Open to full-stack, payments and cloud roles, in Riyadh or remote.",
   email: "elrasheed.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/alrasheed-adil-b29810254/",
@@ -38,6 +38,10 @@ export const about = {
   ],
   strengths: [
     {
+      title: "Bookings and appointments",
+      text: "Service catalogues, time slots, the booking lifecycle from request to completion, cancellations, and getting the right crew to the right address.",
+    },
+    {
       title: "Payments and wallets",
       text: "Ledgers, idempotent checkouts, signed webhooks and refunds where the numbers have to be right every time.",
     },
@@ -68,6 +72,14 @@ export const featuredProject = {
 
 // Live products I built or shipped, for clients and at work.
 export const products = [
+  {
+    title: "Clean Life booking and appointment management",
+    description:
+      "The system behind every Clean Life booking. Customers pick a service, date and time in the app or on the website, operations staff manage and reschedule appointments, and the field team app shows on-site staff their jobs for the day.",
+    stack: ["Next.js", "NestJS", "React Native"],
+    links: [],
+    note: "Internal system, no public link",
+  },
   {
     title: "Clean Life Customer App",
     description:
@@ -165,7 +177,8 @@ export const education = { degree: "B.Sc. in Computer Science", school: "Univers
 // Logos and brand colours for each name are mapped in components/Skills.js.
 export const skillGroups = [
   { name: "Front end", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
-  { name: "Back end", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs", "Payment gateways", "Socket.IO"] },
+  { name: "Back end", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs", "Socket.IO"] },
+  { name: "Product", items: ["Booking and scheduling", "Payment gateways", "Wallets and loyalty", "Refunds"] },
   { name: "Mobile", items: ["React Native", "Expo", "Flutter", "App Store", "Google Play"] },
   { name: "Data", items: ["PostgreSQL", "MongoDB", "Firebase", "Amazon Aurora", "DynamoDB"] },
   { name: "Cloud", items: ["AWS", "Lambda", "S3", "EC2", "Alibaba Cloud", "Terraform"] },

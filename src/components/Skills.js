@@ -1,5 +1,5 @@
 import React from "react";
-import { FaAws, FaCreditCard } from "react-icons/fa";
+import { FaAws, FaCalendarCheck, FaCreditCard, FaUndoAlt, FaWallet } from "react-icons/fa";
 import { TbApi } from "react-icons/tb";
 import {
   SiAlibabacloud,
@@ -49,6 +49,9 @@ const LOGOS = {
   Prisma: [SiPrisma, null],
   "REST APIs": [TbApi, null],
   "Payment gateways": [FaCreditCard, null],
+  "Booking and scheduling": [FaCalendarCheck, null],
+  "Wallets and loyalty": [FaWallet, null],
+  Refunds: [FaUndoAlt, null],
   "Socket.IO": [SiSocketdotio, null],
   "React Native": [SiReact, "#149ECA"],
   Expo: [SiExpo, null],
