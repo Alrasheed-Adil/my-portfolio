@@ -1,74 +1,76 @@
-import React, { useContext } from "react";
-import { ThemeContext } from "../ThemeContext";
-import { FaSun, FaMoon } from "react-icons/fa";
+import React, { useContext, useState } from "react";
 import { motion } from "framer-motion";
+import { FaBars, FaMoon, FaSun, FaTimes } from "react-icons/fa";
+import { ThemeContext } from "../ThemeContext";
+import { profile } from "../data";
+import { ACCENT } from "./Section";
+
+const LINKS = [
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#resume", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
 
 const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const [open, setOpen] = useState(false);
+  const isDark = theme === "dark";
 
-  // 🔹 Smooth Scroll Function
-  const scrollToSection = (e, id) => {
-    e.preventDefault(); // Prevent default anchor behavior
-    const target = document.querySelector(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const go = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    document.querySelector(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <nav
-      className={`w-full z-50 shadow-md transition-all duration-300 
-        ${theme === "dark" ? "bg-gray-900 text-white" : "bg-white text-gray-900"}`}
-      style={{ fontWeight: "bold" }}
+    <motion.nav
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={`sticky top-0 z-50 backdrop-blur shadow-sm transition-colors duration-300 ${
+        isDark ? "bg-gray-900/90 text-white" : "bg-white/90 text-gray-900"
+      }`}
     >
-      <motion.nav
-        initial={{ opacity: 0, y: -20 }} // Starts hidden above
-        animate={{ opacity: 1, y: 0 }} // Slides in
-        transition={{ duration: 0.8, ease: "easeOut" }} // Smooth transition
-        className="py-4 px-8"
-      >
-        <div className="container mx-auto flex justify-between items-center px-6 py-4">
-          {/* 👤 Logo */}
-          <a href="#" className="text-xl font-bold flex items-center gap-2">
-            👤 Alrasheed Adil
-          </a>
+      <div className="container mx-auto max-w-6xl flex justify-between items-center px-6 md:px-16 py-4">
+        <a href="#home" onClick={(e) => go(e, "#home")} className="text-xl font-bold">
+          {profile.name}
+          <span style={{ color: ACCENT }}>.</span>
+        </a>
 
-          {/* 📱 Navigation Links with Smooth Scrolling */}
-          <ul className="hidden md:flex space-x-8">
-            <li>
-              <a href="#about" onClick={(e) => scrollToSection(e, "#about")} className="hover:text-purple-400">
-                About
+        <ul className="hidden md:flex gap-8 font-semibold">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={(e) => go(e, l.href)} className="hover:opacity-70 transition-opacity">
+                {l.label}
               </a>
             </li>
-            <li>
-              <a href="#projects" onClick={(e) => scrollToSection(e, "#projects")} className="hover:text-purple-400">
-                Projects
-              </a>
-            </li>
-            <li>
-              <a href="#resume" onClick={(e) => scrollToSection(e, "#resume")} className="hover:text-purple-400">
-                Resume
-              </a>
-            </li>
-            <li>
-              <a href="#contact" onClick={(e) => scrollToSection(e, "#contact")} className="hover:text-purple-400">
-                Contact
-              </a>
-            </li>
-          </ul>
+          ))}
+        </ul>
 
-          {/* 🌙 Theme Toggle */}
-          <button onClick={toggleTheme} className="flex items-center space-x-2">
-            {theme === "dark" ? (
-              <FaSun className="text-yellow-400 text-xl" />
-            ) : (
-              <FaMoon className="text-gray-600 text-xl" />
-            )}
-            <span className="hidden md:inline">Color mode</span>
+        <div className="flex items-center gap-4">
+          <button onClick={toggleTheme} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} className="text-xl">
+            {isDark ? <FaSun className="text-yellow-400" /> : <FaMoon className="text-gray-600" />}
+          </button>
+          <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="md:hidden text-xl">
+            {open ? <FaTimes /> : <FaBars />}
           </button>
         </div>
-      </motion.nav>
-    </nav>
+      </div>
+
+      {open && (
+        <ul className="md:hidden px-6 pb-4 space-y-3 font-semibold text-left">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={(e) => go(e, l.href)} className="block py-1">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </motion.nav>
   );
 };
 

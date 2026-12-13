@@ -1,6 +1,7 @@
 import React from "react";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
+import About from "./components/About";
 import Projects from "./components/Projects";
 import Resume from "./components/Resume";
 import Skills from "./components/Skills";
@@ -14,6 +15,7 @@ function App() {
     <ThemeProvider>
       <Navbar />
       <Home />
+      <About />
       <Projects />
       <Skills />
       <Resume />

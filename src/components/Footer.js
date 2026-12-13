@@ -1,11 +1,12 @@
 import React from "react";
+import { profile } from "../data";
 
-const Footer = () => {
-  return (
-    <footer className=" text-white py-4 text-center" style={{ backgroundColor: "#7D7DFB" }}>
-      <p>© {new Date().getFullYear()} Alrasheed Adil. All rights reserved.</p>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="text-white py-6 text-center text-sm" style={{ backgroundColor: "#7D7DFB" }}>
+    <p>
+      © {new Date().getFullYear()} {profile.name} · {profile.title} · {profile.location}
+    </p>
+  </footer>
+);
 
 export default Footer;

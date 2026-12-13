@@ -1,96 +1,84 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight, FaAws, FaGithub, FaLinkedin } from "react-icons/fa";
 import { Typewriter } from "react-simple-typewriter";
-import heroImage from "../assets/heroImage.png"; // Make sure this file exists
+import heroImage from "../assets/heroImage.png";
+import { profile } from "../data";
+import { ACCENT } from "./Section";
 
 const Home = () => {
   return (
-    <section className="dark:bg-white-900 dark:text-white transition-all duration-300">
-      
-      <div 
-      className="container mx-auto px-6 md:px-16 flex flex-col-reverse md:flex-row items-center min-h-screen">
-
-        {/* 🔥 Left Content */}
+    <section id="home" className="dark:text-white transition-all duration-300">
+      <div className="container mx-auto px-6 md:px-16 max-w-6xl flex flex-col-reverse md:flex-row items-center gap-10 min-h-[85vh] py-12">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="md:w-1/2 text-center md:text-left"
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="md:w-3/5 text-center md:text-left"
         >
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-sm uppercase text-white-600 dark:text-white-400 mb-2"
+          <a
+            href={profile.certVerifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-semibold px-3 py-1.5 rounded-full mb-5"
+            style={{ backgroundColor: "rgba(255,153,0,0.15)", color: "#ff9900" }}
           >
-            Welcome to my portfolio website!
-          </motion.p>
+            <FaAws className="text-lg" /> {profile.certification}
+          </a>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 1 }}
-            className="text-4xl font-bold text-white-600 dark:text-white"
-          >
-            Hey folks, I'm{" "}
-            <span className="text-blue-500" style={{ color: "#7D7DFB" }}>
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+            Hi, I'm {profile.name}.
+            <br />
+            <span style={{ color: ACCENT }}>
               <Typewriter
-                words={["Alrasheed", "Full Stack", "MERN Stack","Developer"]}
-                loop={true}
+                words={["Full Stack Developer.", "Payments and wallets.", "Web and mobile.", "Cloud architect."]}
+                loop={0}
                 cursor
                 cursorStyle="|"
-                typeSpeed={50}
-                deleteSpeed={50}
-                delaySpeed={1000}
+                typeSpeed={60}
+                deleteSpeed={40}
+                delaySpeed={1600}
               />
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 1 }}
-            className="text-lg text-white-700 dark:text-white-300 mt-3"
-          >
-            I’m a full-stack web developer passionate about building responsive, 
-            user-friendly applications. With expertise in React and backend frameworks 
-            like Node.js, I deliver clean, efficient code and intuitive designs.
-          </motion.p>
+          <p className="text-lg mt-5 opacity-85 max-w-xl mx-auto md:mx-0">{profile.pitch}</p>
+          <p className="mt-3 text-sm opacity-70">
+            {profile.location} · {profile.availability}
+          </p>
 
-          {/* 🎯 Call-to-Action Button */}
-          <motion.a
-            href="#projects"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            style={{ backgroundColor: "#7D7DFB" }}
-            className="mt-6 inline-flex items-center bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full transition-all"
-          >
-            <span className="mr-2">See My Work</span>
-            <FaArrowRight />
-          </motion.a>
+          <div className="mt-8 flex flex-wrap items-center gap-3 justify-center md:justify-start">
+            <a
+              href="#projects"
+              style={{ backgroundColor: ACCENT }}
+              className="inline-flex items-center gap-2 text-white font-semibold py-3 px-6 rounded-full transition-transform hover:scale-105"
+            >
+              See my work <FaArrowRight />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 font-semibold py-3 px-6 rounded-full border-2 transition-transform hover:scale-105"
+              style={{ borderColor: ACCENT, color: ACCENT }}
+            >
+              Get in touch
+            </a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-3xl p-2 opacity-80 hover:opacity-100">
+              <FaGithub />
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-3xl p-2 text-blue-500 hover:text-blue-400">
+              <FaLinkedin />
+            </a>
+          </div>
         </motion.div>
 
-        {/* 🎨 Right Side - Developer Illustration */}
-        
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="md:w-1/2 flex justify-center"
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="md:w-2/5 flex justify-center"
         >
-                
-          {/* <img src={heroImage} alt="Developer" className="w-4/5 md:w-full" /> */}
-                    <img 
-            src={heroImage} 
-            alt="Developer" 
-            className="w-4/5 md:w-5/6 lg:w-5/6 xl:w-5/6" 
-          />
-        
-        
+          <img src={heroImage} alt={`Portrait of ${profile.name}`} className="w-3/4 md:w-full max-w-sm" />
         </motion.div>
-      
       </div>
     </section>
   );
