@@ -4,7 +4,7 @@ export const profile = {
   name: "Alrasheed Adil",
   headline: "I build software where the money adds up.",
   pitch:
-    "I'm a full stack developer in Riyadh. For seven years I've built web and mobile products, and lately the systems behind service businesses: appointment and booking management, wallets, cashback, card payments and refunds, on Next.js, NestJS and React Native, running on AWS and Alibaba Cloud.",
+    "I'm a full stack developer in Riyadh. Since 2021 I've built web and mobile products, and lately the systems behind service businesses: appointment and booking management, wallets, cashback, card payments and refunds, on Next.js, NestJS and React Native, running on AWS and Alibaba Cloud.",
   availability: "Open to full-stack, payments and cloud roles, in Riyadh or remote.",
   email: "elrasheed.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/elrasheed-adil-b29810254/",
@@ -34,7 +34,7 @@ export const journal = {
 export const about = {
   intro: [
     "Most of my work happens where a small bug costs real money. At Clean Life I built the loyalty platform: wallet balances, cashback rules, payment gateway integration and refunds that keep every record accurate. I also took the Customer app through App Store and Google Play review, and moved our production infrastructure from DigitalOcean to Alibaba Cloud, where it runs at 99.9% uptime.",
-    "Before that I spent two years at Strange Logic in London, building more than ten React and Node.js apps and serverless automation for fifteen client projects. I started out freelancing in 2018 and delivered more than thirty websites.",
+    "Before Clean Life I freelanced for two years, building web apps for clients, including the ZAT education platform. I started at Strange Logic in London, working remotely, where I built more than ten React and Node.js apps and serverless automation for fifteen client projects.",
   ],
   strengths: [
     {
@@ -137,11 +137,12 @@ export const openSource = [
 
 export const experience = [
   {
-    period: "2024 to now",
-    role: "Full stack developer",
+    period: "Feb 2025 to now",
+    role: "Software engineer II",
     company: "Clean Life Company",
     place: "Riyadh",
     points: [
+      "Joined as Software Engineer I and was promoted to Software Engineer II in August 2025",
       "Built and deployed the loyalty platform (wallet balances, transactions, cashback) with Next.js and NestJS",
       "Integrated payment gateways and built refund flows that keep wallet balances and transaction records accurate",
       "Released the Customer app on the App Store and Google Play, and contributed to the field team app used daily by on-site staff",
@@ -150,7 +151,17 @@ export const experience = [
     ],
   },
   {
-    period: "2022 to 2023",
+    period: "Apr 2023 to Apr 2025",
+    role: "Freelance web developer",
+    company: "Self-employed",
+    place: "Riyadh, remote",
+    points: [
+      "Built and shipped web applications for clients with React, Node.js, Express and MongoDB",
+      "Delivered the ZAT education platform (zatedu.com): university applications for students and an admin panel for staff",
+    ],
+  },
+  {
+    period: "Aug 2021 to Apr 2023",
     role: "Full stack developer",
     company: "Strange Logic",
     place: "London, remote",
@@ -158,16 +169,6 @@ export const experience = [
       "Built 10+ web applications with React and Node.js, improving traffic and performance by 30% through responsive design and SEO",
       "Automated client pipelines for 15+ projects with Serverless and AWS Lambda, cutting manual work by 40%",
       "Managed domains and servers with Nginx and Docker",
-    ],
-  },
-  {
-    period: "2018 to 2022",
-    role: "Freelance web developer",
-    company: "Fiverr",
-    place: "Remote",
-    points: [
-      "Delivered 30+ WordPress and Bootstrap websites with secure CMS setups",
-      "Designed backend systems with Node.js, MongoDB and PostgreSQL, deployed through GitHub Actions",
     ],
   },
 ];
