@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaCheckCircle, FaExternalLinkAlt, FaGithub, FaStar } from "react-icons/fa";
-import { featuredProject, projects } from "../data";
+import { FaApple, FaCheckCircle, FaExternalLinkAlt, FaGithub, FaStar } from "react-icons/fa";
+import { featuredProject, products, projects } from "../data";
 import Section, { ACCENT, Tag, useCardClass } from "./Section";
 
 const LinkButton = ({ href, icon, children, primary = false }) => (
@@ -16,6 +16,45 @@ const LinkButton = ({ href, icon, children, primary = false }) => (
   </a>
 );
 
+const ProjectGroup = ({ title, subtitle, items, card }) => (
+  <div className="mt-14 text-left">
+    <h3 className="text-2xl font-bold">{title}</h3>
+    <p className="mt-1 opacity-70">{subtitle}</p>
+    <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {items.map((p, i) => (
+        <motion.article
+          key={p.title}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: (i % 3) * 0.12, duration: 0.5 }}
+          className={`rounded-xl p-6 flex flex-col transition-shadow hover:shadow-xl ${card}`}
+        >
+          <h4 className="text-xl font-semibold">{p.title}</h4>
+          <p className="mt-3 flex-1 opacity-85">{p.description}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {p.stack.map((s) => (
+              <Tag key={s}>{s}</Tag>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {p.repo && (
+              <LinkButton href={p.repo} icon={<FaGithub />}>
+                Code
+              </LinkButton>
+            )}
+            {p.live && (
+              <LinkButton href={p.live} icon={p.live.includes("apps.apple.com") ? <FaApple /> : <FaExternalLinkAlt />} primary>
+                {p.liveLabel ?? "Live demo"}
+              </LinkButton>
+            )}
+          </div>
+        </motion.article>
+      ))}
+    </div>
+  </div>
+);
+
 const Projects = () => {
   const card = useCardClass();
   return (
@@ -24,7 +63,7 @@ const Projects = () => {
       eyebrow="Work"
       title="Selected"
       accent="projects"
-      intro="Most of my day-to-day work is in private company repositories. These are public, so you can read the code."
+      intro="Products running in production, and open-source projects where you can read every line."
     >
       <motion.article
         initial={{ opacity: 0, y: 30 }}
@@ -59,36 +98,8 @@ const Projects = () => {
         </div>
       </motion.article>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((p, i) => (
-          <motion.article
-            key={p.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: (i % 3) * 0.12, duration: 0.5 }}
-            className={`rounded-xl p-6 text-left flex flex-col transition-shadow hover:shadow-xl ${card}`}
-          >
-            <h3 className="text-xl font-semibold">{p.title}</h3>
-            <p className="mt-3 flex-1 opacity-85">{p.description}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <Tag key={s}>{s}</Tag>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <LinkButton href={p.repo} icon={<FaGithub />}>
-                Code
-              </LinkButton>
-              {p.live && (
-                <LinkButton href={p.live} icon={<FaExternalLinkAlt />} primary>
-                  Live demo
-                </LinkButton>
-              )}
-            </div>
-          </motion.article>
-        ))}
-      </div>
+      <ProjectGroup title="Live products" subtitle="In production, used by real customers." items={products} card={card} />
+      <ProjectGroup title="Open source" subtitle="Side projects with the code on GitHub." items={projects} card={card} />
     </Section>
   );
 };

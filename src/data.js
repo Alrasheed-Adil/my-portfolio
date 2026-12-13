@@ -52,6 +52,35 @@ export const featuredProject = {
   repo: "https://github.com/Alrasheed-Adil/loyalty-wallet-platform",
 };
 
+// Live products I built or shipped, for clients and at work.
+export const products = [
+  {
+    title: "Clean Life Customer App (iOS)",
+    description:
+      "Clean Life's customer app for booking home cleaning in Saudi Arabia. I released it on the App Store and Google Play and took it through store review to approval.",
+    stack: ["React Native", "Expo", "App Store"],
+    live: "https://apps.apple.com/us/app/%D9%83%D9%84%D9%8A%D9%86-%D9%84%D8%A7%D9%8A%D9%81/id6762178871",
+    liveLabel: "App Store",
+  },
+  {
+    title: "Clean Life Website",
+    description:
+      "The customer-facing website for Clean Life's home-cleaning services across Saudi Arabia, part of the platform I work on as a full stack developer.",
+    stack: ["Next.js", "NestJS", "Alibaba Cloud"],
+    live: "https://cleanlife.sa",
+    liveLabel: "cleanlife.sa",
+  },
+  {
+    title: "ZAT Education Platform",
+    description:
+      "Platform for ZAT, an education consultancy: students browse universities and apply, and staff review requests in an admin panel and export them to Excel.",
+    stack: ["React", "Express", "MongoDB"],
+    live: "https://zatedu.com",
+    liveLabel: "zatedu.com",
+    repo: "https://github.com/Alrasheed-Adil/ZAT-Website",
+  },
+];
+
 export const projects = [
   {
     title: "Serverless Image Pipeline",
@@ -80,20 +109,6 @@ export const projects = [
     stack: ["React", "Express", "MongoDB"],
     repo: "https://github.com/Alrasheed-Adil/Rapid_Reach",
     live: "https://rapid-reach-eight.vercel.app",
-  },
-  {
-    title: "Dead Debt",
-    description: "Debt records with witness details, so debts can be found and settled if a person passes away.",
-    stack: ["React", "Express", "MongoDB"],
-    repo: "https://github.com/Alrasheed-Adil/Dead-debt",
-    live: "https://dead-debt.vercel.app",
-  },
-  {
-    title: "Movies Dashboard",
-    description: "Interactive data dashboard: Oscar stats, top-rated films, filters, and country and language charts.",
-    stack: ["React", "Chart.js", "Tailwind"],
-    repo: "https://github.com/Alrasheed-Adil/movies-dashboard",
-    live: "https://movies-dashboard-plum.vercel.app",
   },
 ];
 
