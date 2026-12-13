@@ -1,56 +1,32 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { stats, strengths } from "../data";
-import Section, { ACCENT, useCardClass } from "./Section";
+import heroImage from "../assets/heroImage.png";
+import { about, profile } from "../data";
+import { Section } from "./Layout";
 
-const About = () => {
-  const card = useCardClass();
-  return (
-    <Section
-      id="about"
-      eyebrow="About"
-      title="What I"
-      accent="bring"
-      intro="I take features from the database to the app store, and I care most about the parts that are easy to get wrong: money, reliability and the details customers notice."
-      alt
-    >
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-        {stats.map((s, i) => (
-          <motion.div
-            key={s.label}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            className={`rounded-xl p-6 text-center ${card}`}
-          >
-            <p className="text-4xl font-bold" style={{ color: ACCENT }}>
-              {s.value}
-            </p>
-            <p className="mt-2 text-sm opacity-75">{s.label}</p>
-          </motion.div>
+const About = () => (
+  <Section id="about" title="About me">
+    <div className="grid gap-10 md:grid-cols-[1fr_15rem] md:gap-12">
+      <div className="max-w-measure space-y-5 text-lg leading-relaxed">
+        {about.intro.map((p) => (
+          <p key={p.slice(0, 24)}>{p}</p>
         ))}
+        <p className="text-muted">{profile.availability}</p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
-        {strengths.map((s, i) => (
-          <motion.div
-            key={s.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.15, duration: 0.5 }}
-            className={`rounded-xl p-6 ${card}`}
-          >
-            <h3 className="text-xl font-semibold" style={{ color: ACCENT }}>
-              {s.title}
-            </h3>
-            <p className="mt-3 opacity-85 leading-relaxed">{s.text}</p>
-          </motion.div>
-        ))}
+      <div className="order-first overflow-hidden rounded-2xl bg-panel md:order-none md:self-start">
+        <img src={heroImage} alt={`Portrait of ${profile.name}`} className="mx-auto w-56 pt-4 md:w-full" />
       </div>
-    </Section>
-  );
-};
+    </div>
+
+    <dl className="mt-14 grid gap-8 border-t border-rule pt-10 md:grid-cols-3">
+      {about.strengths.map((s) => (
+        <div key={s.title}>
+          <dt className="text-lg font-bold">{s.title}</dt>
+          <dd className="mt-2 text-muted">{s.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+);
 
 export default About;

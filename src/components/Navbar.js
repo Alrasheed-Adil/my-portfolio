@@ -1,76 +1,77 @@
 import React, { useContext, useState } from "react";
-import { motion } from "framer-motion";
 import { FaBars, FaMoon, FaSun, FaTimes } from "react-icons/fa";
 import { ThemeContext } from "../ThemeContext";
 import { profile } from "../data";
-import { ACCENT } from "./Section";
+import { Container } from "./Layout";
 
 const LINKS = [
   { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
+  { href: "#work", label: "Work" },
   { href: "#skills", label: "Skills" },
-  { href: "#resume", label: "Experience" },
+  { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
 
 const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const [open, setOpen] = useState(false);
-  const isDark = theme === "dark";
-
-  const go = (e, id) => {
-    e.preventDefault();
-    setOpen(false);
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const dark = theme === "dark";
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`sticky top-0 z-50 backdrop-blur shadow-sm transition-colors duration-300 ${
-        isDark ? "bg-gray-900/90 text-white" : "bg-white/90 text-gray-900"
-      }`}
-    >
-      <div className="container mx-auto max-w-6xl flex justify-between items-center px-6 md:px-16 py-4">
-        <a href="#home" onClick={(e) => go(e, "#home")} className="text-xl font-bold">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur">
+      <Container className="flex h-16 items-center justify-between">
+        <a href="#top" className="text-lg font-bold tracking-tight">
           {profile.name}
-          <span style={{ color: ACCENT }}>.</span>
         </a>
 
-        <ul className="hidden md:flex gap-8 font-semibold">
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} onClick={(e) => go(e, l.href)} className="hover:opacity-70 transition-opacity">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <nav aria-label="Sections" className="hidden md:block">
+          <ul className="flex gap-7 font-medium">
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-muted transition-colors hover:text-ink">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <div className="flex items-center gap-4">
-          <button onClick={toggleTheme} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} className="text-xl">
-            {isDark ? <FaSun className="text-yellow-400" /> : <FaMoon className="text-gray-600" />}
+        <div className="flex items-center gap-1">
+          <button
+            onClick={toggleTheme}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            className="grid h-10 w-10 place-items-center text-muted hover:text-ink"
+          >
+            {dark ? <FaSun /> : <FaMoon />}
           </button>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="md:hidden text-xl">
+          <button
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="grid h-10 w-10 place-items-center md:hidden"
+          >
             {open ? <FaTimes /> : <FaBars />}
           </button>
         </div>
-      </div>
+      </Container>
 
       {open && (
-        <ul className="md:hidden px-6 pb-4 space-y-3 font-semibold text-left">
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} onClick={(e) => go(e, l.href)} className="block py-1">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <nav id="mobile-menu" aria-label="Sections" className="border-t border-rule md:hidden">
+          <Container>
+            <ul className="py-2">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </nav>
       )}
-    </motion.nav>
+    </header>
   );
 };
 

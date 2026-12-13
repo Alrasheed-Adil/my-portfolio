@@ -1,66 +1,50 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { FaAws, FaGraduationCap } from "react-icons/fa";
+import { FaAws } from "react-icons/fa";
 import { education, experience, profile } from "../data";
-import Section, { ACCENT, useCardClass } from "./Section";
+import { Section } from "./Layout";
 
-const Resume = () => {
-  const card = useCardClass();
-  return (
-    <Section id="resume" eyebrow="Experience" title="Where I've" accent="worked">
-      <ol className="relative max-w-4xl mx-auto text-left border-l-2 pl-8 space-y-8" style={{ borderColor: ACCENT }}>
-        {experience.map((job, i) => (
-          <motion.li
-            key={job.company}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            className="relative"
-          >
-            <span className="absolute -left-[41px] top-7 w-4 h-4 rounded-full" style={{ backgroundColor: ACCENT }} />
-            <div className={`rounded-xl p-6 ${card}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-xl font-semibold">
-                  {job.role} <span style={{ color: ACCENT }}>· {job.company}</span>
-                </h3>
-                <p className="text-sm font-semibold opacity-70">{job.period}</p>
-              </div>
-              <p className="text-sm opacity-60 mt-1">{job.place}</p>
-              <ul className="mt-4 space-y-2 list-disc pl-5 opacity-90">
-                {job.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.li>
-        ))}
-      </ol>
+/** Experience as ledger rows: the dates sit in the left column, the way entries are dated in a journal. */
+const Resume = () => (
+  <Section id="experience" title="Experience">
+    <ol className="border-t border-ink">
+      {experience.map((job) => (
+        <li key={job.company} className="grid gap-2 border-b border-rule py-8 md:grid-cols-[9rem_1fr] md:gap-8">
+          <p className="font-medium tabular-nums text-muted">{job.period}</p>
+          <div>
+            <h3 className="text-xl font-bold">
+              {job.role}, {job.company}
+            </h3>
+            <p className="text-muted">{job.place}</p>
+            <ul className="mt-4 max-w-measure list-disc space-y-2 pl-5 marker:text-rule">
+              {job.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
 
-      <div className="max-w-4xl mx-auto mt-10 grid md:grid-cols-2 gap-6 text-left">
-        <a
-          href={profile.certVerifyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`rounded-xl p-6 flex gap-4 items-start transition-shadow hover:shadow-xl ${card}`}
-        >
-          <FaAws className="text-4xl shrink-0" style={{ color: "#ff9900" }} />
-          <div>
-            <p className="font-semibold">{profile.certification}</p>
-            <p className="text-sm opacity-70 mt-1">Amazon Web Services · Nov 2026 – Nov 2029</p>
-            <p className="text-xs opacity-60 mt-2 break-all">Validation number {profile.certValidation}</p>
-          </div>
-        </a>
-        <div className={`rounded-xl p-6 flex gap-4 items-start ${card}`}>
-          <FaGraduationCap className="text-4xl shrink-0" style={{ color: ACCENT }} />
-          <div>
-            <p className="font-semibold">{education.degree}</p>
-            <p className="text-sm opacity-70 mt-1">{education.school}</p>
-          </div>
+    <div className="mt-10 grid gap-8 md:grid-cols-2">
+      <div className="flex gap-4">
+        <FaAws className="mt-1 shrink-0 text-4xl text-[#FF9900]" aria-hidden="true" />
+        <div>
+          <p className="font-bold">{profile.certification}</p>
+          <p className="text-muted">Amazon Web Services, {profile.certDates}</p>
+          <p className="mt-1 text-sm text-muted">
+            Validation number <span className="break-all font-mono">{profile.certValidation}</span>,{" "}
+            <a href={profile.certVerifyUrl} target="_blank" rel="noopener noreferrer" className="link">
+              verify it here
+            </a>
+          </p>
         </div>
       </div>
-    </Section>
-  );
-};
+      <div>
+        <p className="font-bold">{education.degree}</p>
+        <p className="text-muted">{education.school}</p>
+      </div>
+    </div>
+  </Section>
+);
 
 export default Resume;

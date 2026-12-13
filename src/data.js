@@ -2,135 +2,146 @@
 
 export const profile = {
   name: "Alrasheed Adil",
-  title: "Full Stack Developer",
-  certification: "AWS Certified Solutions Architect – Associate",
-  location: "Riyadh, Saudi Arabia",
+  headline: "I build software where the money adds up.",
   pitch:
-    "I build products that handle money: wallets, payments, refunds and the cloud they run on. Next.js and NestJS on the web, React Native on mobile, AWS and Alibaba Cloud underneath.",
-  availability: "Open to full-stack and cloud roles, on-site in Riyadh or remote.",
+    "I'm a full stack developer in Riyadh. For seven years I've built web and mobile products, and lately the parts that move money: wallets, cashback, card payments and refunds, on Next.js, NestJS and React Native, running on AWS and Alibaba Cloud.",
+  availability: "Open to full-stack, payments and cloud roles, in Riyadh or remote.",
   email: "elrasheed.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/alrasheed-adil-b29810254/",
   github: "https://github.com/Alrasheed-Adil",
+  certification: "AWS Certified Solutions Architect – Associate",
   certVerifyUrl: "https://aws.amazon.com/verification",
   certValidation: "a8710697133442b58d75a7e965a02cec",
+  certDates: "Nov 2026 to Nov 2029",
 };
 
-export const stats = [
-  { value: "7+", label: "years shipping web and mobile apps" },
-  { value: "99.9%", label: "production uptime on Alibaba Cloud" },
-  { value: "2", label: "mobile apps, including the Customer app on iOS and Android" },
-  { value: "40+", label: "web apps and sites delivered" },
-];
+/**
+ * The hero's journal entry, taken from the Loyalty Wallet Platform's ledger: a card payment, then cashback.
+ * Amounts are in halalas; every line moves money between two accounts, so the balance always returns to zero.
+ */
+export const journal = {
+  title: "Booking paid: AC cleaning",
+  reference: "Entry 4471",
+  lines: [
+    { account: "Gateway clearing", amount: -12000 },
+    { account: "Service revenue", amount: 12000 },
+    { account: "Cashback budget", amount: -750 },
+    { account: "Customer wallet", amount: 750 },
+  ],
+  caption: "A real entry from my Loyalty Wallet Platform. Every movement of money is two lines that cancel out, so the books always balance.",
+};
 
-export const strengths = [
-  {
-    title: "Payments and loyalty",
-    text: "Wallets, cashback rules, payment gateways and refunds where the numbers have to be right every time. I built Clean Life's loyalty platform in Next.js and NestJS.",
-  },
-  {
-    title: "Web and mobile, end to end",
-    text: "From the database schema and API to the web front end and the React Native app, plus the store review that gets it to customers.",
-  },
-  {
-    title: "Cloud and reliability",
-    text: "I moved Clean Life's production infrastructure from DigitalOcean to Alibaba Cloud and keep it healthy with Docker, GitHub Actions CI/CD, Prometheus and Grafana.",
-  },
-];
+export const about = {
+  intro: [
+    "Most of my work happens where a small bug costs real money. At Clean Life I built the loyalty platform: wallet balances, cashback rules, payment gateway integration and refunds that keep every record accurate. I also took the Customer app through App Store and Google Play review, and moved our production infrastructure from DigitalOcean to Alibaba Cloud, where it runs at 99.9% uptime.",
+    "Before that I spent two years at Strange Logic in London, building more than ten React and Node.js apps and serverless automation for fifteen client projects. I started out freelancing in 2018 and delivered more than thirty websites.",
+  ],
+  strengths: [
+    {
+      title: "Payments and wallets",
+      text: "Ledgers, idempotent checkouts, signed webhooks and refunds where the numbers have to be right every time.",
+    },
+    {
+      title: "Web and mobile",
+      text: "From the database schema and API to the Next.js front end, the React Native app and the store review.",
+    },
+    {
+      title: "Cloud and reliability",
+      text: "AWS and Alibaba Cloud, Docker, Terraform and GitHub Actions, with Prometheus and Grafana watching it all.",
+    },
+  ],
+};
 
 export const featuredProject = {
   title: "Loyalty Wallet Platform",
   summary:
-    "A home-services booking platform where customers pay by card, by wallet or both, earn cashback, and get full or partial refunds, and the books always balance. Built in the open to show how I approach systems where a small bug costs real money.",
-  highlights: [
-    "Double-entry ledger: no balance column, every entry sums to zero",
-    "Idempotent checkout, so a retried request never charges twice",
-    "Signed, deduplicated gateway webhooks",
-    "Row-level locks, proven by a test that fires two checkouts at once",
-    "Next.js web app, Expo mobile app, Terraform for AWS, Grafana dashboards",
+    "A home-services booking platform where customers pay by card, by wallet or both, earn cashback, and get full or partial refunds. I built it in the open to show how I approach systems where mistakes cost money.",
+  decisions: [
+    { problem: "Balances drifting from history", answer: "A double-entry ledger with no balance column. Every entry must sum to zero." },
+    { problem: "A retried request charging twice", answer: "An Idempotency-Key on checkout. The first response is stored and replayed." },
+    { problem: "Duplicate or forged webhooks", answer: "HMAC signatures, a five-minute window, and event ids stored in the same transaction." },
+    { problem: "Two checkouts spending one balance", answer: "Row-level locks, proven by an end-to-end test that fires both at once." },
   ],
-  stack: ["TypeScript", "NestJS", "PostgreSQL", "Next.js", "React Native", "Docker", "Terraform", "GitHub Actions"],
+  stack: ["NestJS", "PostgreSQL", "Next.js", "React Native", "Terraform", "GitHub Actions"],
   repo: "https://github.com/Alrasheed-Adil/loyalty-wallet-platform",
 };
 
 // Live products I built or shipped, for clients and at work.
 export const products = [
   {
-    title: "Clean Life Customer App (iOS)",
+    title: "Clean Life Customer App",
     description:
-      "Clean Life's customer app for booking home cleaning in Saudi Arabia. I released it on the App Store and Google Play and took it through store review to approval.",
-    stack: ["React Native", "Expo", "App Store"],
-    live: "https://apps.apple.com/us/app/%D9%83%D9%84%D9%8A%D9%86-%D9%84%D8%A7%D9%8A%D9%81/id6762178871",
-    liveLabel: "App Store",
+      "Clean Life's iOS and Android app for booking home cleaning in Saudi Arabia. I released it on both stores and took it through review to approval.",
+    stack: ["React Native", "Expo"],
+    links: [{ label: "App Store", href: "https://apps.apple.com/us/app/%D9%83%D9%84%D9%8A%D9%86-%D9%84%D8%A7%D9%8A%D9%81/id6762178871" }],
   },
   {
-    title: "Clean Life Website",
-    description:
-      "The customer-facing website for Clean Life's home-cleaning services across Saudi Arabia, part of the platform I work on as a full stack developer.",
+    title: "Clean Life website",
+    description: "The customer-facing website for Clean Life's home-cleaning services, part of the platform I work on as a full stack developer.",
     stack: ["Next.js", "NestJS", "Alibaba Cloud"],
-    live: "https://cleanlife.sa",
-    liveLabel: "cleanlife.sa",
+    links: [{ label: "cleanlife.sa", href: "https://cleanlife.sa" }],
   },
   {
-    title: "ZAT Education Platform",
+    title: "ZAT education platform",
     description:
-      "Platform for ZAT, an education consultancy: students browse universities and apply, and staff review requests in an admin panel and export them to Excel.",
+      "For ZAT, an education consultancy: students browse universities and apply, and staff review requests in an admin panel and export them to Excel.",
     stack: ["React", "Express", "MongoDB"],
-    live: "https://zatedu.com",
-    liveLabel: "zatedu.com",
-    repo: "https://github.com/Alrasheed-Adil/ZAT-Website",
+    links: [
+      { label: "zatedu.com", href: "https://zatedu.com" },
+      { label: "Code", href: "https://github.com/Alrasheed-Adil/ZAT-Website" },
+    ],
   },
 ];
 
-export const projects = [
+export const openSource = [
   {
     title: "Serverless Image Pipeline",
-    description:
-      "Event-driven image resize and watermark pipeline: presigned S3 uploads, Step Functions, Lambda, DynamoDB, SNS and CloudFront.",
-    stack: ["AWS", "Python", "Step Functions"],
-    repo: "https://github.com/Alrasheed-Adil/aws-serverless-image-pipeline",
+    description: "Event-driven image resizing and watermarking: presigned S3 uploads, Step Functions, Lambda, DynamoDB, SNS and CloudFront.",
+    stack: ["AWS", "Python"],
+    links: [{ label: "Code", href: "https://github.com/Alrasheed-Adil/aws-serverless-image-pipeline" }],
   },
   {
     title: "GameWarden",
-    description:
-      "Windows scanner that checks games, and the changes they made to the PC, for malware. It explains every threat and lets you choose what to quarantine.",
+    description: "A Windows scanner that checks games, and the changes they made to the PC, for malware. It explains each threat and lets you choose what to quarantine.",
     stack: ["C#", "PowerShell", "YARA"],
-    repo: "https://github.com/Alrasheed-Adil/GameWarden",
+    links: [{ label: "Code", href: "https://github.com/Alrasheed-Adil/GameWarden" }],
   },
   {
     title: "Chemistry Lab",
-    description: "Real-time multiplayer game with seven modes, fully bilingual in English and Arabic (RTL).",
-    stack: ["Node.js", "Socket.IO", "JavaScript"],
-    repo: "https://github.com/Alrasheed-Adil/chemistry-game",
+    description: "A real-time multiplayer game with seven modes, fully bilingual in English and Arabic.",
+    stack: ["Node.js", "Socket.IO"],
+    links: [{ label: "Code", href: "https://github.com/Alrasheed-Adil/chemistry-game" }],
   },
   {
     title: "Rapid Reach",
-    description:
-      "AI-assisted bulk email: write with AI, import contacts from CSV, send through your own SMTP server and track the results.",
+    description: "AI-assisted bulk email: write with AI, import contacts from CSV, send through your own SMTP server and track the results.",
     stack: ["React", "Express", "MongoDB"],
-    repo: "https://github.com/Alrasheed-Adil/Rapid_Reach",
-    live: "https://rapid-reach-eight.vercel.app",
+    links: [
+      { label: "Live demo", href: "https://rapid-reach-eight.vercel.app" },
+      { label: "Code", href: "https://github.com/Alrasheed-Adil/Rapid_Reach" },
+    ],
   },
 ];
 
 export const experience = [
   {
-    period: "2024 – present",
-    role: "Full Stack Developer",
+    period: "2024 to now",
+    role: "Full stack developer",
     company: "Clean Life Company",
-    place: "Riyadh, Saudi Arabia",
+    place: "Riyadh",
     points: [
-      "Built and deployed the Loyalty Program platform (wallet balances, transactions, cashback) with Next.js and NestJS",
+      "Built and deployed the loyalty platform (wallet balances, transactions, cashback) with Next.js and NestJS",
       "Integrated payment gateways and built refund flows that keep wallet balances and transaction records accurate",
-      "Released the Customer app on the Apple App Store and Google Play, and contributed to the field team app used daily by on-site staff",
+      "Released the Customer app on the App Store and Google Play, and contributed to the field team app used daily by on-site staff",
       "Migrated the full infrastructure from DigitalOcean to Alibaba Cloud (ECS, ALB, OSS, ApsaraDB), now at 99.9% uptime",
-      "Containerised services with Docker, automated CI/CD with GitHub Actions, and monitor with Prometheus and Grafana",
+      "Containerised services with Docker, automated CI/CD with GitHub Actions, and monitor them with Prometheus and Grafana",
     ],
   },
   {
-    period: "2022 – 2023",
-    role: "Full Stack Developer",
+    period: "2022 to 2023",
+    role: "Full stack developer",
     company: "Strange Logic",
-    place: "London, UK (remote)",
+    place: "London, remote",
     points: [
       "Built 10+ web applications with React and Node.js, improving traffic and performance by 30% through responsive design and SEO",
       "Automated client pipelines for 15+ projects with Serverless and AWS Lambda, cutting manual work by 40%",
@@ -138,8 +149,8 @@ export const experience = [
     ],
   },
   {
-    period: "2018 – 2022",
-    role: "Freelance Web Developer",
+    period: "2018 to 2022",
+    role: "Freelance web developer",
     company: "Fiverr",
     place: "Remote",
     points: [
@@ -152,8 +163,6 @@ export const experience = [
 export const education = { degree: "B.Sc. in Computer Science", school: "University of Khartoum" };
 
 // Logos and brand colours for each name are mapped in components/Skills.js.
-export const coreStack = ["TypeScript", "React", "Next.js", "Node.js", "NestJS", "React Native", "PostgreSQL", "MongoDB", "AWS", "Docker", "Terraform", "GitHub Actions"];
-
 export const skillGroups = [
   { name: "Front end", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
   { name: "Back end", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs", "Payment gateways", "Socket.IO"] },

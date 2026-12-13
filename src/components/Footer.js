@@ -1,11 +1,14 @@
 import React from "react";
 import { profile } from "../data";
+import { Container } from "./Layout";
 
 const Footer = () => (
-  <footer className="text-white py-6 text-center text-sm" style={{ backgroundColor: "#7D7DFB" }}>
-    <p>
-      © {new Date().getFullYear()} {profile.name} · {profile.title} · {profile.location}
-    </p>
+  <footer className="border-t border-rule py-8 text-sm text-muted">
+    <Container>
+      <p>
+        © {new Date().getFullYear()} {profile.name}
+      </p>
+    </Container>
   </footer>
 );
 

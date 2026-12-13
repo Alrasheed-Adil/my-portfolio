@@ -1,3 +1,125 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Ledger paper by day, night ledger by night. Values are "r g b" so Tailwind can apply opacity. */
+:root {
+  --paper: 238 243 234; /* #EEF3EA green accounting pad */
+  --surface: 248 251 246; /* #F8FBF6 */
+  --ink: 22 35 74; /* #16234A fountain-pen navy */
+  --muted: 85 99 122; /* #55637A */
+  --rule: 198 214 191; /* #C6D6BF pad ruling */
+  --credit: 46 107 62; /* #2E6B3E */
+  --debit: 179 38 30; /* #B3261E */
+  --panel: 22 35 74; /* ink panel behind the portrait */
+  --on-panel: 238 243 234;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: 14 23 38; /* #0E1726 */
+  --surface: 21 33 58; /* #15213A */
+  --ink: 231 239 228; /* #E7EFE4 */
+  --muted: 150 166 189; /* #96A6BD */
+  --rule: 41 56 84; /* #293854 */
+  --credit: 111 207 142; /* #6FCF8E */
+  --debit: 255 138 128; /* #FF8A80 */
+  --panel: 26 41 72; /* #1A2948 */
+  --on-panel: 231 239 228;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: "opsz" 14;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-variation-settings: "opsz" 96;
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    @apply rounded-sm;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Ruled like an accounting pad: one rule per line of the journal. */
+  .ledger-ruled {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.75rem - 1px), rgb(var(--rule)) calc(2.75rem - 1px), rgb(var(--rule)) 2.75rem);
+  }
+
+  /* An accountant's double rule under a total. */
+  .double-rule {
+    border-bottom: 3px double rgb(var(--ink));
+  }
+
+  .link {
+    @apply underline decoration-rule decoration-2 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-semibold transition-colors;
+  }
+
+  .btn-ink {
+    @apply btn bg-ink text-paper hover:bg-ink/85;
+  }
+
+  .btn-line {
+    @apply btn border-2 border-ink text-ink hover:bg-ink hover:text-paper;
+  }
+
+  .ledger-line {
+    animation: ledger-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes ledger-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}

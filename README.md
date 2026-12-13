@@ -7,7 +7,9 @@ It has an introduction, what I bring, selected projects (led by [Loyalty Wallet 
 
 ## Tech stack
 
-React, Tailwind CSS, Framer Motion, React Icons. The contact form posts to an n8n webhook that forwards messages by email.
+React and Tailwind CSS, with Bricolage Grotesque and IBM Plex Mono, and brand logos from React Icons. The contact form posts to an n8n webhook that forwards messages by email.
+
+The design is built around a ledger: green accounting-pad paper and navy ink, with one animated journal entry in the hero that balances to zero. Colours live as CSS variables in `src/index.css`, so the light and dark themes share the same class names.
 
 ## Editing the content
 
